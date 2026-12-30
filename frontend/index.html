@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        .product {
+            display: inline-block;
+            background: white;
+            padding: 25px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Shopping Store</h1>
+
+    <div class="product">
+        <h2>💻 Laptop</h2>
+        <p>₹50,000</p>
+        <button onclick="addToCart('Laptop')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h2>🖱️ Mouse</h2>
+        <p>₹500</p>
+        <button onclick="addToCart('Mouse')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h2>⌨️ Keyboard</h2>
+        <p>₹1,500</p>
+        <button onclick="addToCart('Keyboard')">Add to Cart</button>
+    </div>
+
+    <h2>🛒 My Cart</h2>
+    <p id="cart">Cart is empty</p>
+
+    <script>
+        async function addToCart(product) {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8000/cart",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ product: product })
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Request failed");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("cart").textContent =
+                    data.cart.join(", ");
+
+            } catch (error) {
+                alert("Backend connection failed");
+            }
+        }
+    </script>
+
+</body>
+</html>
